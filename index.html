@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Manual de Cargos por Niveles · DNAM Scouts de Colombia</title>
+  <title>Manual de Cargos por Niveles · Scouts de Colombia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
   <style>
     :root {
       --purple: #4d006e;
-      --purple-dark: #36004d;
+      --purple-dark: #35004d;
       --lilac: #efe4f5;
       --blue: #003087;
       --red: #c40f2f;
@@ -33,190 +33,64 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background:
         radial-gradient(circle at 12% 10%, rgba(255, 205, 0, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 15%, rgba(77, 0, 110, 0.10), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(77, 0, 110, 0.09), transparent 40%),
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.5;
-    }
-
-    .topbar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 18px rgba(77, 0, 110, 0.05);
-    }
-
-    .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 24px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      background: var(--purple);
-      color: #ffffff;
-      padding: 8px 12px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-logo .lis {
-      color: var(--yellow);
-      font-size: 1.1rem;
-    }
-
-    .brand-title {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--purple);
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn-purple {
-      background: var(--purple);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(77, 0, 110, 0.18);
-    }
-
-    .btn-purple:hover {
-      background: var(--purple-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-lilac {
-      background: var(--lilac);
-      color: var(--purple);
-    }
-
-    .btn-lilac:hover {
-      background: #e1cdf0;
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: #ffffff;
-    }
-
-    .btn-blue:hover {
-      background: #00205b;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg);
-      border-color: var(--purple);
-      color: var(--purple);
-    }
-
-    .btn-danger-soft {
-      background: #fff0f2;
-      color: var(--red);
-      border: 1px solid #ffd6dc;
-    }
-
-    .btn-danger-soft:hover {
-      background: #ffe1e6;
+      flex-direction: column;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1120px;
+      width: 100%;
       margin: 0 auto;
-      padding: 28px 24px 64px;
+      padding: 32px 20px 40px;
+      flex: 1;
     }
 
-    .hero-card {
-      background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
-      color: #ffffff;
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      border-bottom: 4px solid var(--yellow);
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--yellow);
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .hero-card h1 {
-      font-size: 1.65rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .hero-card p {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 680px;
-    }
-
-    .filter-card {
+    .header-box {
       background: #ffffff;
       border: 1px solid var(--line);
+      border-top: 6px solid var(--purple);
       border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lilac);
+      color: var(--purple);
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header-box h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+
+    .header-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
       padding: 18px 20px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
@@ -225,19 +99,19 @@
       gap: 14px;
     }
 
-    .level-tabs {
+    .level-pills {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .tab-btn {
+    .pill-btn {
       padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--muted);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -246,22 +120,22 @@
       transition: all 0.2s ease;
     }
 
-    .tab-btn:hover {
+    .pill-btn:hover {
       border-color: var(--purple);
       color: var(--purple);
     }
 
-    .tab-btn.active {
+    .pill-btn.active {
       background: var(--purple);
       color: #ffffff;
       border-color: var(--purple);
     }
 
-    .search-wrap {
+    .search-input-wrap {
       position: relative;
     }
 
-    .search-wrap i {
+    .search-input-wrap i {
       position: absolute;
       left: 14px;
       top: 50%;
@@ -269,112 +143,158 @@
       color: var(--muted);
     }
 
-    .search-wrap input {
+    .search-input-wrap input {
       width: 100%;
       padding: 11px 14px 11px 40px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
+      border-radius: 13px;
+      border: 1px solid #dcd3e5;
       background: var(--bg);
       font-family: inherit;
       font-size: 0.9rem;
+      color: var(--ink);
       outline: none;
     }
 
-    .search-wrap input:focus {
+    .search-input-wrap input:focus {
       background: #ffffff;
       border-color: var(--purple);
     }
 
-    .grid-cargos {
+    .cargos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 18px;
     }
 
-    .cargo-card {
+    /* Solo muestra descripción y enlace al PDF */
+    .cargo-item {
       background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 20px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cargo-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 32px rgba(77, 0, 110, 0.12);
-    }
-
-    .level-badge {
-      display: inline-flex;
-      align-items: center;
+    .cargo-item-top {
+      display: flex;
+      flex-direction: column;
       gap: 6px;
-      font-size: 0.72rem;
+    }
+
+    .cargo-nivel-tag {
+      align-self: flex-start;
+      font-size: 0.7rem;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .badge-grupo {
-      background: #e6f6ee;
-      color: #136f43;
-    }
-
-    .badge-region {
-      background: #e6eefc;
-      color: var(--blue);
-    }
-
-    .badge-nacion {
       background: var(--lilac);
       color: var(--purple);
     }
 
-    .cargo-title {
-      font-size: 1.1rem;
+    .cargo-item-title {
+      font-size: 1.05rem;
       font-weight: 900;
       color: var(--ink);
-      margin-bottom: 6px;
     }
 
-    .cargo-desc {
-      font-size: 0.85rem;
+    .cargo-item-desc {
+      font-size: 0.87rem;
       color: var(--muted);
     }
 
-    .cargo-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 0.2s ease;
     }
 
-    .admin-card {
+    .btn-pdf:hover {
+      background: #00205b;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed #d6cde0;
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* SECCIÓN ADMINISTRADOR AL FINAL */
+    .admin-section {
       background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 24px;
       box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-top: 32px;
     }
 
-    .login-box {
-      max-width: 460px;
-      margin: 24px auto;
+    .admin-footer-trigger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn-purple:hover {
+      background: var(--purple-dark);
+    }
+
+    .btn-outline {
       background: #ffffff;
-      border: 1px solid var(--line);
-      border-top: 6px solid var(--purple);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
+      color: var(--ink);
+      border: 1px solid #dcd3e5;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .btn-danger {
+      background: #fff0f2;
+      color: var(--red);
+      border: 1px solid #ffd6dc;
     }
 
     .form-grid {
@@ -391,18 +311,17 @@
     }
 
     .field label {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--purple);
-      letter-spacing: 0.03em;
     }
 
     .field input,
     .field select,
     .field textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid #dcd3e5;
       background: var(--bg);
@@ -419,14 +338,28 @@
       border-color: var(--purple);
     }
 
+    .notice {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .notice.show { display: block; }
+    .notice.ok { background: #e7f6ee; color: #136f43; border: 1px solid #bce6cf; }
+    .notice.err { background: #fff0f2; color: var(--red); border: 1px solid #ffd6dc; }
+
     .table-wrap {
       overflow-x: auto;
+      margin-top: 18px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     th {
@@ -434,39 +367,13 @@
       color: var(--purple);
       font-weight: 900;
       text-align: left;
-      padding: 12px 14px;
+      padding: 10px 12px;
     }
-
-    th:first-child { border-radius: 12px 0 0 12px; }
-    th:last-child { border-radius: 0 12px 12px 0; }
 
     td {
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--line);
       vertical-align: middle;
-    }
-
-    .toast {
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: none;
-    }
-
-    .toast.show { display: block; }
-    .toast.ok { background: #e6f6ee; color: #136f43; border: 1px solid #b8e6cf; }
-    .toast.err { background: #fff0f2; color: var(--red); border: 1px solid #ffd6dc; }
-
-    .empty-box {
-      grid-column: 1 / -1;
-      background: #ffffff;
-      border: 1px dashed #d5cbe0;
-      border-radius: 20px;
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
     }
 
     .hidden { display: none !important; }
@@ -474,510 +381,372 @@
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo">
-          <span class="lis">⚜</span>
-          <span>DNAM</span>
-        </div>
-        <div>
-          <div class="brand-title">Manual de Cargos por Niveles</div>
-          <div class="brand-sub">Dirección Nacional de Adultos en el Movimiento · Scouts de Colombia</div>
-        </div>
-      </div>
-
-      <div class="nav-actions">
-        <button type="button" id="btn-zona-publica" class="btn btn-purple" onclick="mostrarVista('publica')">
-          <i class="fa-solid fa-users"></i> Zona Pública
-        </button>
-        <button type="button" id="btn-zona-admin" class="btn btn-lilac" onclick="mostrarVista('admin')">
-          <i class="fa-solid fa-user-shield"></i> Administrador
-        </button>
-        <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-soft hidden" onclick="cerrarSesionAdmin()">
-          <i class="fa-solid fa-right-from-bracket"></i> Salir Admin
-        </button>
-      </div>
-    </div>
-  </header>
-
   <main class="container">
 
-    <!-- ==================== ZONA PÚBLICA ==================== -->
-    <section id="vista-publica">
-      <div class="hero-card">
-        <div>
-          <span class="hero-pill">Zona Pública · Consulta en Línea</span>
-          <h1>Cargos del Manual por Nivel</h1>
-          <p>Explora los cargos disponibles en los niveles <strong>Grupo</strong>, <strong>Región</strong> y <strong>Nación</strong> y abre directamente el documento <strong>PDF</strong> correspondiente a cada cargo.</p>
-        </div>
-        <a href="https://sites.google.com/scout.org.co/manual-de-cargos/inicio" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> Portal Manual de Cargos
-        </a>
-      </div>
-
-      <div class="filter-card">
-        <div class="level-tabs">
-          <button type="button" class="tab-btn active" data-nivel="todos" onclick="filtrarNivel('todos', this)">
-            <i class="fa-solid fa-layer-group"></i> Todos (<span id="cnt-todos">0</span>)
-          </button>
-          <button type="button" class="tab-btn" data-nivel="grupo" onclick="filtrarNivel('grupo', this)">
-            <i class="fa-solid fa-campground"></i> Grupo (<span id="cnt-grupo">0</span>)
-          </button>
-          <button type="button" class="tab-btn" data-nivel="region" onclick="filtrarNivel('region', this)">
-            <i class="fa-solid fa-map-location-dot"></i> Región (<span id="cnt-region">0</span>)
-          </button>
-          <button type="button" class="tab-btn" data-nivel="nacion" onclick="filtrarNivel('nacion', this)">
-            <i class="fa-solid fa-landmark"></i> Nación (<span id="cnt-nacion">0</span>)
-          </button>
-        </div>
-
-        <div class="search-wrap">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="buscador-cargos" placeholder="Buscar cargo por nombre o descripción..." oninput="renderZonaPublica()">
-        </div>
-      </div>
-
-      <div class="grid-cargos" id="grid-cargos-publico"></div>
+    <!-- ENCABEZADO PÚBLICO -->
+    <section class="header-box">
+      <div class="brand-tag"><i class="fa-solid fa-compass"></i> Manual de Cargos por Niveles</div>
+      <h1>Consulta Pública de Cargos</h1>
+      <p>Selecciona un nivel (<strong>Grupo</strong>, <strong>Región</strong> o <strong>Nación</strong>) o busca un cargo para ver su descripción y abrir su documento PDF.</p>
     </section>
 
-    <!-- ==================== SECCIÓN ADMINISTRADOR ==================== -->
-    <section id="vista-admin" class="hidden">
+    <!-- FILTROS DE NIVEL Y BÚSQUEDA -->
+    <section class="controls-box">
+      <div class="level-pills">
+        <button type="button" class="pill-btn active" data-nivel="todos" onclick="seleccionarNivel('todos', this)">
+          Todos (<span id="c-todos">0</span>)
+        </button>
+        <button type="button" class="pill-btn" data-nivel="grupo" onclick="seleccionarNivel('grupo', this)">
+          Grupo (<span id="c-grupo">0</span>)
+        </button>
+        <button type="button" class="pill-btn" data-nivel="region" onclick="seleccionarNivel('region', this)">
+          Región (<span id="c-region">0</span>)
+        </button>
+        <button type="button" class="pill-btn" data-nivel="nacion" onclick="seleccionarNivel('nacion', this)">
+          Nación (<span id="c-nacion">0</span>)
+        </button>
+      </div>
 
-      <div id="admin-login-panel" class="login-box">
-        <div style="text-align:center; margin-bottom:20px;">
-          <div class="brand-logo" style="margin:0 auto 12px; width:fit-content;">
-            <span class="lis">⚜</span>
-            <span>ADMIN DNAM</span>
-          </div>
-          <h2 style="font-size:1.3rem; font-weight:900; color:var(--purple);">Acceso de Administrador</h2>
-          <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
-            Ingresa con <strong>adultos@scout.org.co</strong> y contraseña <strong>DnamScout#2026</strong>.
-          </p>
+      <div class="search-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="input-busqueda" placeholder="Buscar cargo por nombre o descripción..." oninput="renderPublico()">
+      </div>
+    </section>
+
+    <!-- LISTADO PÚBLICO DE CARGOS -->
+    <section class="cargos-grid" id="grid-publico"></section>
+
+    <!-- SECCIÓN DE ADMINISTRADOR AL FINAL -->
+    <section class="admin-section" id="seccion-admin">
+      <div class="admin-footer-trigger">
+        <div>
+          <strong style="color:var(--purple); font-size:0.95rem;">Administración del Manual de Cargos</strong>
+          <div style="font-size:0.78rem; color:var(--muted);">Crear y editar cargos, niveles y enlaces a PDF.</div>
         </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btn-abrir-admin" class="btn btn-purple" onclick="alternarPanelAdmin()">
+            <i class="fa-solid fa-user-lock"></i> Acceso de Administrador
+          </button>
+          <button type="button" id="btn-salir-admin" class="btn btn-danger hidden" onclick="cerrarSesionAdmin()">
+            <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+          </button>
+        </div>
+      </div>
 
-        <div id="login-toast" class="toast err"></div>
-
-        <form onsubmit="iniciarSesionAdmin(event)">
+      <!-- LOGIN ADMINISTRADOR -->
+      <div id="panel-login-admin" class="hidden" style="margin-top:18px; padding-top:18px; border-top:1px solid var(--line); max-width:440px;">
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
+          Correo: <strong>adultos@scout.org.co</strong> · Contraseña: <strong>DnamScout#2026</strong>
+        </p>
+        <div id="msg-login" class="notice err"></div>
+        <form onsubmit="loginAdmin(event)">
           <div class="field">
-            <label for="admin-email">Correo Administrador</label>
-            <input type="email" id="admin-email" required placeholder="adultos@scout.org.co" value="adultos@scout.org.co">
+            <label for="admin-correo">Correo</label>
+            <input type="email" id="admin-correo" required value="adultos@scout.org.co">
           </div>
           <div class="field">
-            <label for="admin-password">Contraseña</label>
-            <input type="password" id="admin-password" required placeholder="DnamScout#2026" value="DnamScout#2026">
+            <label for="admin-clave">Contraseña</label>
+            <input type="password" id="admin-clave" required value="DnamScout#2026">
           </div>
-          <button type="submit" class="btn btn-purple" style="width:100%; justify-content:center; padding:12px;">
-            <i class="fa-solid fa-lock-open"></i> Ingresar a Administración
+          <button type="submit" class="btn btn-purple">
+            <i class="fa-solid fa-key"></i> Ingresar
           </button>
         </form>
       </div>
 
-      <div id="admin-dashboard-panel" class="hidden">
-        <div class="hero-card">
-          <div>
-            <span class="hero-pill">Sesión Activa · adultos@scout.org.co</span>
-            <h1>Administración de Cargos y PDFs</h1>
-            <p>Crea o edita cargos para los niveles <strong>Grupo</strong>, <strong>Región</strong> y <strong>Nación</strong> y asocia el enlace de apertura de cada archivo PDF.</p>
-          </div>
-          <button type="button" class="btn btn-lilac" onclick="prepararNuevoCargo()">
-            <i class="fa-solid fa-plus"></i> Nuevo Cargo
-          </button>
-        </div>
+      <!-- PANEL CREAR / EDITAR CARGOS -->
+      <div id="panel-gestion-admin" class="hidden" style="margin-top:18px; padding-top:18px; border-top:1px solid var(--line);">
+        <div id="msg-admin" class="notice ok"></div>
 
-        <div id="admin-toast" class="toast ok"></div>
+        <h2 id="titulo-form-cargo" style="font-size:1rem; font-weight:900; color:var(--purple); margin-bottom:12px;">
+          Crear Cargo
+        </h2>
 
-        <div class="admin-card">
-          <h2 id="form-cargo-titulo" style="font-size:1.1rem; font-weight:900; color:var(--purple); margin-bottom:16px;">
-            <i class="fa-solid fa-file-circle-plus"></i> Crear Nuevo Cargo
-          </h2>
-
-          <form id="form-cargo" onsubmit="guardarCargo(event)">
-            <input type="hidden" id="cargo-id">
-            <div class="form-grid">
-              <div class="field">
-                <label for="cargo-nombre">Nombre del Cargo *</label>
-                <input type="text" id="cargo-nombre" required placeholder="Ej. Subjefe de Clan">
-              </div>
-              <div class="field">
-                <label for="cargo-nivel">Nivel *</label>
-                <select id="cargo-nivel" required>
-                  <option value="grupo">Grupo</option>
-                  <option value="region">Región</option>
-                  <option value="nacion">Nación</option>
-                </select>
-              </div>
-            </div>
-
+        <form id="form-cargo-admin" onsubmit="guardarCargoAdmin(event)">
+          <input type="hidden" id="edit-cargo-id">
+          <div class="form-grid">
             <div class="field">
-              <label for="cargo-pdf-url">Enlace para abrir el PDF *</label>
-              <input type="url" id="cargo-pdf-url" required placeholder="https://drive.google.com/... o https://.../cargo.pdf">
+              <label for="campo-nombre">Nombre del Cargo *</label>
+              <input type="text" id="campo-nombre" required placeholder="Ej. Subjefe de Clan">
             </div>
-
             <div class="field">
-              <label for="cargo-descripcion">Descripción breve del cargo</label>
-              <textarea id="cargo-descripcion" rows="2" placeholder="Resumen del rol o alcance del cargo..."></textarea>
+              <label for="campo-nivel">Nivel *</label>
+              <select id="campo-nivel" required>
+                <option value="grupo">Grupo</option>
+                <option value="region">Región</option>
+                <option value="nacion">Nación</option>
+              </select>
             </div>
-
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="submit" class="btn btn-purple">
-                <i class="fa-solid fa-floppy-disk"></i> Guardar Cargo
-              </button>
-              <button type="button" class="btn btn-outline" onclick="prepararNuevoCargo()">
-                <i class="fa-solid fa-eraser"></i> Limpiar Formulario
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="admin-card">
-          <h2 style="font-size:1.1rem; font-weight:900; color:var(--purple); margin-bottom:14px;">
-            <i class="fa-solid fa-list-check"></i> Cargos Publicados en la Zona Pública
-          </h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Cargo</th>
-                  <th>Nivel</th>
-                  <th>Enlace PDF</th>
-                  <th style="text-align:right;">Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="tabla-admin-cargos"></tbody>
-            </table>
           </div>
+
+          <div class="field">
+            <label for="campo-pdf">Enlace al PDF *</label>
+            <input type="url" id="campo-pdf" required placeholder="https://.../documento-cargo.pdf">
+          </div>
+
+          <div class="field">
+            <label for="campo-desc">Descripción *</label>
+            <textarea id="campo-desc" rows="2" required placeholder="Descripción del cargo..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-purple">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Cargo
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetFormCargo()">
+              Cancelar / Limpiar
+            </button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cargo</th>
+                <th>Nivel</th>
+                <th>Descripción</th>
+                <th>PDF</th>
+                <th style="text-align:right;">Editar</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-admin"></tbody>
+          </table>
         </div>
       </div>
-
     </section>
 
   </main>
 
   <script>
-    const ADMIN_EMAIL = "adultos@scout.org.co";
+    const ADMIN_USER = "adultos@scout.org.co";
     const ADMIN_PASS = "DnamScout#2026";
-    const STORAGE_CARGOS = "dnam_manual_cargos_tres_niveles_v1";
-    const STORAGE_SESSION = "dnam_admin_sesion_activa_v1";
+    const STORAGE_KEY = "manual_cargos_publico_admin_v1";
+    const mem = {};
 
-    const memoryStore = {};
-
-    function safeGet(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch (e) {
-        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-      }
+    function readStore(key) {
+      try { return localStorage.getItem(key); } catch (e) { return mem[key] || null; }
+    }
+    function writeStore(key, val) {
+      mem[key] = val;
+      try { localStorage.setItem(key, val); } catch (e) {}
     }
 
-    function safeSet(key, value) {
-      memoryStore[key] = value;
-      try {
-        localStorage.setItem(key, value);
-      } catch (e) {
-        // Respaldo en memoria activo si localStorage está bloqueado
-      }
-    }
-
-    function safeRemove(key) {
-      delete memoryStore[key];
-      try {
-        localStorage.removeItem(key);
-      } catch (e) {
-        // Respaldo en memoria activo si localStorage está bloqueado
-      }
-    }
-
-    const NIVEL_LABELS = {
+    const NOMBRES_NIVEL = {
       grupo: "Grupo",
       region: "Región",
       nacion: "Nación"
     };
 
-    const CARGOS_INICIALES = [
+    const INICIALES = [
       {
-        id: "cargo-grupo-subjefe-clan",
+        id: "c-1",
         nombre: "Subjefe de Clan",
         nivel: "grupo",
-        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio",
-        descripcion: "Apoya el funcionamiento y la ejecución del Programa de Jóvenes en la Rama Rover a nivel de Grupo."
+        descripcion: "Apoya el funcionamiento y la ejecución del Programa de Jóvenes en la Rama Rover a nivel de Grupo.",
+        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio"
       },
       {
-        id: "cargo-region-adultos",
+        id: "c-2",
         nombre: "Comisionado Regional de Adultos",
         nivel: "region",
-        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio",
-        descripcion: "Acompaña y articula los procesos de gestión de adultos voluntarios en el nivel Regional."
+        descripcion: "Acompaña y articula los procesos de gestión de adultos voluntarios en el nivel Regional.",
+        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio"
       },
       {
-        id: "cargo-nacion-director-adultos",
+        id: "c-3",
         nombre: "Director Nacional de Adultos en el Movimiento",
         nivel: "nacion",
-        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio",
-        descripcion: "Impulsa y lidera la Política Nacional de Adultos en el Movimiento y su modelo de gestión a nivel Nacional."
+        descripcion: "Orienta la Política Nacional de Adultos en el Movimiento y su modelo de gestión a nivel Nacional.",
+        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio"
       }
     ];
 
-    let cargos = [];
-    let nivelFiltro = "todos";
-    let adminAutenticado = false;
+    let listaCargos = [];
+    let nivelActual = "todos";
+    let sesionAdminAbierta = false;
+    let loginVisible = false;
 
-    function escaparHtml(texto) {
-      return String(texto ?? "")
+    function esc(str) {
+      return String(str ?? "")
         .replace(/&/g, "&")
         .replace(/</g, "<")
         .replace(/>/g, ">")
         .replace(/"/g, """);
     }
 
-    function cargarEstado() {
+    function init() {
       try {
-        const raw = safeGet(STORAGE_CARGOS);
-        const guardados = raw ? JSON.parse(raw) : null;
-        cargos = Array.isArray(guardados) && guardados.length
-          ? guardados.filter(c => ["grupo", "region", "nacion"].includes(c.nivel))
-          : [...CARGOS_INICIALES];
+        const parsed = JSON.parse(readStore(STORAGE_KEY));
+        listaCargos = Array.isArray(parsed) && parsed.length
+          ? parsed.filter(item => ["grupo", "region", "nacion"].includes(item.nivel))
+          : [...INICIALES];
       } catch (e) {
-        cargos = [...CARGOS_INICIALES];
+        listaCargos = [...INICIALES];
       }
-      guardarCargosStorage();
-
-      adminAutenticado = safeGet(STORAGE_SESSION) === "true";
-      actualizarBotonesSesion();
+      writeStore(STORAGE_KEY, JSON.stringify(listaCargos));
       actualizarContadores();
-      renderZonaPublica();
+      renderPublico();
       renderTablaAdmin();
-      if (adminAutenticado) {
-        actualizarPanelAdmin();
-      }
-    }
-
-    function guardarCargosStorage() {
-      safeSet(STORAGE_CARGOS, JSON.stringify(cargos));
     }
 
     function actualizarContadores() {
-      document.getElementById("cnt-todos").textContent = cargos.length;
-      document.getElementById("cnt-grupo").textContent = cargos.filter(c => c.nivel === "grupo").length;
-      document.getElementById("cnt-region").textContent = cargos.filter(c => c.nivel === "region").length;
-      document.getElementById("cnt-nacion").textContent = cargos.filter(c => c.nivel === "nacion").length;
+      document.getElementById("c-todos").textContent = listaCargos.length;
+      document.getElementById("c-grupo").textContent = listaCargos.filter(c => c.nivel === "grupo").length;
+      document.getElementById("c-region").textContent = listaCargos.filter(c => c.nivel === "region").length;
+      document.getElementById("c-nacion").textContent = listaCargos.filter(c => c.nivel === "nacion").length;
     }
 
-    function mostrarVista(vista) {
-      const esPublica = vista === "publica";
-      document.getElementById("vista-publica").classList.toggle("hidden", !esPublica);
-      document.getElementById("vista-admin").classList.toggle("hidden", esPublica);
-
-      document.getElementById("btn-zona-publica").className = esPublica ? "btn btn-purple" : "btn btn-lilac";
-      document.getElementById("btn-zona-admin").className = !esPublica ? "btn btn-purple" : "btn btn-lilac";
-
-      if (!esPublica) {
-        actualizarPanelAdmin();
-      }
+    function seleccionarNivel(nivel, btn) {
+      nivelActual = nivel;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderPublico();
     }
 
-    function actualizarPanelAdmin() {
-      document.getElementById("admin-login-panel").classList.toggle("hidden", adminAutenticado);
-      document.getElementById("admin-dashboard-panel").classList.toggle("hidden", !adminAutenticado);
-      actualizarBotonesSesion();
-      if (adminAutenticado) {
-        renderTablaAdmin();
-      }
-    }
+    function renderPublico() {
+      const grid = document.getElementById("grid-publico");
+      const q = (document.getElementById("input-busqueda").value || "").trim().toLowerCase();
 
-    function actualizarBotonesSesion() {
-      document.getElementById("btn-cerrar-sesion").classList.toggle("hidden", !adminAutenticado);
-    }
-
-    function mostrarToast(id, mensaje, tipo = "ok") {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = mensaje;
-      el.className = `toast show ${tipo}`;
-    }
-
-    function iniciarSesionAdmin(event) {
-      event.preventDefault();
-      const email = document.getElementById("admin-email").value.trim().toLowerCase();
-      const pass = document.getElementById("admin-password").value;
-
-      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-        adminAutenticado = true;
-        safeSet(STORAGE_SESSION, "true");
-        document.getElementById("login-toast").className = "toast err";
-        actualizarPanelAdmin();
-        mostrarToast("admin-toast", "Sesión iniciada correctamente como administrador.", "ok");
-      } else {
-        mostrarToast("login-toast", "Correo o contraseña incorrectos. Usa adultos@scout.org.co y DnamScout#2026.", "err");
-      }
-    }
-
-    function cerrarSesionAdmin() {
-      adminAutenticado = false;
-      safeRemove(STORAGE_SESSION);
-      prepararNuevoCargo();
-      actualizarPanelAdmin();
-      mostrarVista("publica");
-    }
-
-    function filtrarNivel(nivel, btnEl) {
-      nivelFiltro = nivel;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderZonaPublica();
-    }
-
-    function badgeClase(nivel) {
-      if (nivel === "grupo") return "badge-grupo";
-      if (nivel === "region") return "badge-region";
-      return "badge-nacion";
-    }
-
-    function renderZonaPublica() {
-      const grid = document.getElementById("grid-cargos-publico");
-      const termino = (document.getElementById("buscador-cargos").value || "").trim().toLowerCase();
-
-      const filtrados = cargos.filter(c => {
-        const coincideNivel = nivelFiltro === "todos" || c.nivel === nivelFiltro;
-        const texto = `${c.nombre} ${NIVEL_LABELS[c.nivel] || ""} ${c.descripcion || ""}`.toLowerCase();
-        const coincideTexto = !termino || texto.includes(termino);
-        return coincideNivel && coincideTexto;
+      const filtrados = listaCargos.filter(c => {
+        const okNivel = nivelActual === "todos" || c.nivel === nivelActual;
+        const okTexto = !q || `${c.nombre} ${c.descripcion} ${NOMBRES_NIVEL[c.nivel]}`.toLowerCase().includes(q);
+        return okNivel && okTexto;
       });
 
       if (!filtrados.length) {
-        grid.innerHTML = `
-          <div class="empty-box">
-            <i class="fa-solid fa-folder-open" style="font-size:1.8rem; margin-bottom:8px; display:block;"></i>
-            <strong>No hay cargos que coincidan con el filtro seleccionado.</strong>
-          </div>
-        `;
+        grid.innerHTML = `<div class="empty-state">No se encontraron cargos con ese criterio.</div>`;
         return;
       }
 
       grid.innerHTML = filtrados.map(cargo => `
-        <article class="cargo-card">
-          <div>
-            <span class="level-badge ${badgeClase(cargo.nivel)}">
-              <i class="fa-solid fa-tag"></i> Nivel ${escaparHtml(NIVEL_LABELS[cargo.nivel] || cargo.nivel)}
-            </span>
-            <h3 class="cargo-title">${escaparHtml(cargo.nombre)}</h3>
-            <p class="cargo-desc">${escaparHtml(cargo.descripcion || "Consulta el documento PDF oficial de este cargo.")}</p>
+        <article class="cargo-item">
+          <div class="cargo-item-top">
+            <span class="cargo-nivel-tag">Nivel ${esc(NOMBRES_NIVEL[cargo.nivel])}</span>
+            <h2 class="cargo-item-title">${esc(cargo.nombre)}</h2>
+            <p class="cargo-item-desc">${esc(cargo.descripcion)}</p>
           </div>
-          <div class="cargo-actions">
-            <a href="${escaparHtml(cargo.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-blue" style="width:100%; justify-content:center;">
-              <i class="fa-solid fa-file-pdf"></i> Abrir PDF del Cargo
-            </a>
-          </div>
+          <a href="${esc(cargo.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Abrir PDF
+          </a>
         </article>
       `).join("");
     }
 
-    function prepararNuevoCargo() {
-      document.getElementById("cargo-id").value = "";
-      document.getElementById("form-cargo").reset();
-      document.getElementById("cargo-nivel").value = "grupo";
-      document.getElementById("form-cargo-titulo").innerHTML = '<i class="fa-solid fa-file-circle-plus"></i> Crear Nuevo Cargo';
+    function alternarPanelAdmin() {
+      if (sesionAdminAbierta) return;
+      loginVisible = !loginVisible;
+      document.getElementById("panel-login-admin").classList.toggle("hidden", !loginVisible);
     }
 
-    function editarCargo(id) {
-      const cargo = cargos.find(c => c.id === id);
-      if (!cargo) return;
-
-      document.getElementById("cargo-id").value = cargo.id;
-      document.getElementById("cargo-nombre").value = cargo.nombre;
-      document.getElementById("cargo-nivel").value = cargo.nivel;
-      document.getElementById("cargo-pdf-url").value = cargo.pdfUrl;
-      document.getElementById("cargo-descripcion").value = cargo.descripcion || "";
-      document.getElementById("form-cargo-titulo").innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Editar Cargo Existente';
-      document.getElementById("form-cargo").scrollIntoView({ behavior: "smooth", block: "start" });
+    function mostrarMensaje(id, texto, tipo) {
+      const el = document.getElementById(id);
+      el.textContent = texto;
+      el.className = `notice show ${tipo}`;
     }
 
-    function eliminarCargo(id) {
-      cargos = cargos.filter(c => c.id !== id);
-      guardarCargosStorage();
-      actualizarContadores();
-      renderZonaPublica();
-      renderTablaAdmin();
-      mostrarToast("admin-toast", "Cargo eliminado correctamente.", "ok");
-    }
+    function loginAdmin(e) {
+      e.preventDefault();
+      const correo = document.getElementById("admin-correo").value.trim().toLowerCase();
+      const clave = document.getElementById("admin-clave").value;
 
-    function guardarCargo(event) {
-      event.preventDefault();
-      if (!adminAutenticado) {
-        mostrarToast("admin-toast", "Debes iniciar sesión como administrador para guardar cargos.", "err");
-        return;
-      }
-
-      const idExistente = document.getElementById("cargo-id").value.trim();
-      const nombre = document.getElementById("cargo-nombre").value.trim();
-      const nivel = document.getElementById("cargo-nivel").value;
-      const pdfUrl = document.getElementById("cargo-pdf-url").value.trim();
-      const descripcion = document.getElementById("cargo-descripcion").value.trim();
-
-      if (!nombre || !["grupo", "region", "nacion"].includes(nivel) || !pdfUrl) return;
-
-      if (idExistente) {
-        cargos = cargos.map(c => c.id === idExistente
-          ? { ...c, nombre, nivel, pdfUrl, descripcion }
-          : c
-        );
-        mostrarToast("admin-toast", `Cargo "${nombre}" actualizado correctamente.`, "ok");
+      if (correo === ADMIN_USER && clave === ADMIN_PASS) {
+        sesionAdminAbierta = true;
+        loginVisible = false;
+        document.getElementById("msg-login").className = "notice err";
+        document.getElementById("panel-login-admin").classList.add("hidden");
+        document.getElementById("panel-gestion-admin").classList.remove("hidden");
+        document.getElementById("btn-abrir-admin").classList.add("hidden");
+        document.getElementById("btn-salir-admin").classList.remove("hidden");
+        renderTablaAdmin();
       } else {
-        cargos.unshift({
-          id: "cargo-" + Date.now(),
+        mostrarMensaje("msg-login", "Correo o contraseña incorrectos.", "err");
+      }
+    }
+
+    function cerrarSesionAdmin() {
+      sesionAdminAbierta = false;
+      loginVisible = false;
+      resetFormCargo();
+      document.getElementById("panel-gestion-admin").classList.add("hidden");
+      document.getElementById("panel-login-admin").classList.add("hidden");
+      document.getElementById("btn-abrir-admin").classList.remove("hidden");
+      document.getElementById("btn-salir-admin").classList.add("hidden");
+    }
+
+    function resetFormCargo() {
+      document.getElementById("edit-cargo-id").value = "";
+      document.getElementById("form-cargo-admin").reset();
+      document.getElementById("campo-nivel").value = "grupo";
+      document.getElementById("titulo-form-cargo").textContent = "Crear Cargo";
+    }
+
+    function guardarCargoAdmin(e) {
+      e.preventDefault();
+      if (!sesionAdminAbierta) return;
+
+      const id = document.getElementById("edit-cargo-id").value.trim();
+      const nombre = document.getElementById("campo-nombre").value.trim();
+      const nivel = document.getElementById("campo-nivel").value;
+      const pdfUrl = document.getElementById("campo-pdf").value.trim();
+      const descripcion = document.getElementById("campo-desc").value.trim();
+
+      if (!nombre || !["grupo", "region", "nacion"].includes(nivel) || !pdfUrl || !descripcion) return;
+
+      if (id) {
+        listaCargos = listaCargos.map(c => c.id === id ? { ...c, nombre, nivel, pdfUrl, descripcion } : c);
+        mostrarMensaje("msg-admin", `Cargo "${nombre}" editado correctamente.`, "ok");
+      } else {
+        listaCargos.unshift({
+          id: "c-" + Date.now(),
           nombre,
           nivel,
           pdfUrl,
           descripcion
         });
-        mostrarToast("admin-toast", `Cargo "${nombre}" creado y publicado en la zona pública.`, "ok");
+        mostrarMensaje("msg-admin", `Cargo "${nombre}" creado correctamente.`, "ok");
       }
 
-      guardarCargosStorage();
+      writeStore(STORAGE_KEY, JSON.stringify(listaCargos));
       actualizarContadores();
-      renderZonaPublica();
+      renderPublico();
       renderTablaAdmin();
-      prepararNuevoCargo();
+      resetFormCargo();
+    }
+
+    function cargarParaEditar(id) {
+      const cargo = listaCargos.find(c => c.id === id);
+      if (!cargo) return;
+
+      document.getElementById("edit-cargo-id").value = cargo.id;
+      document.getElementById("campo-nombre").value = cargo.nombre;
+      document.getElementById("campo-nivel").value = cargo.nivel;
+      document.getElementById("campo-pdf").value = cargo.pdfUrl;
+      document.getElementById("campo-desc").value = cargo.descripcion;
+      document.getElementById("titulo-form-cargo").textContent = `Editando: ${cargo.nombre}`;
+      document.getElementById("form-cargo-admin").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function renderTablaAdmin() {
-      const tbody = document.getElementById("tabla-admin-cargos");
+      const tbody = document.getElementById("tbody-admin");
       if (!tbody) return;
 
-      if (!cargos.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">No hay cargos registrados.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = cargos.map(cargo => `
+      tbody.innerHTML = listaCargos.map(c => `
         <tr>
-          <td>
-            <div style="font-weight:800;">${escaparHtml(cargo.nombre)}</div>
-            <div style="font-size:0.78rem; color:var(--muted);">${escaparHtml(cargo.descripcion || "")}</div>
-          </td>
-          <td>
-            <span class="level-badge ${badgeClase(cargo.nivel)}" style="margin-bottom:0;">
-              ${escaparHtml(NIVEL_LABELS[cargo.nivel] || cargo.nivel)}
-            </span>
-          </td>
-          <td>
-            <a href="${escaparHtml(cargo.pdfUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue); font-weight:700; word-break:break-all;">
-              <i class="fa-solid fa-file-pdf"></i> Ver PDF
-            </a>
-          </td>
-          <td style="text-align:right; white-space:nowrap;">
-            <button type="button" class="btn btn-outline" style="padding:7px 11px; font-size:0.78rem;" onclick="editarCargo('${escaparHtml(cargo.id)}')">
+          <td><strong>${esc(c.nombre)}</strong></td>
+          <td>${esc(NOMBRES_NIVEL[c.nivel])}</td>
+          <td>${esc(c.descripcion)}</td>
+          <td><a href="${esc(c.pdfUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue); font-weight:700;">PDF</a></td>
+          <td style="text-align:right;">
+            <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="cargarParaEditar('${esc(c.id)}')">
               <i class="fa-solid fa-pen"></i> Editar
-            </button>
-            <button type="button" class="btn btn-danger-soft" style="padding:7px 11px; font-size:0.78rem;" onclick="eliminarCargo('${escaparHtml(cargo.id)}')">
-              <i class="fa-solid fa-trash"></i>
             </button>
           </td>
         </tr>
       `).join("");
     }
 
-    document.addEventListener("DOMContentLoaded", cargarEstado);
+    document.addEventListener("DOMContentLoaded", init);
   </script>
 </body>
 </html>
