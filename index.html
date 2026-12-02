@@ -40,7 +40,6 @@
       line-height: 1.5;
     }
 
-    /* ENCABEZADO */
     .topbar {
       background: #ffffff;
       border-bottom: 1px solid var(--line);
@@ -168,7 +167,6 @@
       background: #ffe1e6;
     }
 
-    /* CONTENEDOR */
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -215,7 +213,6 @@
       max-width: 680px;
     }
 
-    /* PANEL DE FILTROS */
     .filter-card {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -288,7 +285,6 @@
       border-color: var(--purple);
     }
 
-    /* GRID DE CARGOS */
     .grid-cargos {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -361,7 +357,6 @@
       border-top: 1px solid var(--line);
     }
 
-    /* SECCIÓN ADMINISTRADOR */
     .admin-card {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -479,7 +474,6 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -550,7 +544,6 @@
     <!-- ==================== SECCIÓN ADMINISTRADOR ==================== -->
     <section id="vista-admin" class="hidden">
 
-      <!-- LOGIN ADMINISTRADOR -->
       <div id="admin-login-panel" class="login-box">
         <div style="text-align:center; margin-bottom:20px;">
           <div class="brand-logo" style="margin:0 auto 12px; width:fit-content;">
@@ -559,7 +552,7 @@
           </div>
           <h2 style="font-size:1.3rem; font-weight:900; color:var(--purple);">Acceso de Administrador</h2>
           <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">
-            Ingresa con <strong>adultos@scout.org.co</strong> y la contraseña autorizada.
+            Ingresa con <strong>adultos@scout.org.co</strong> y contraseña <strong>DnamScout#2026</strong>.
           </p>
         </div>
 
@@ -572,7 +565,7 @@
           </div>
           <div class="field">
             <label for="admin-password">Contraseña</label>
-            <input type="password" id="admin-password" required placeholder="Ingresa tu contraseña">
+            <input type="password" id="admin-password" required placeholder="DnamScout#2026" value="DnamScout#2026">
           </div>
           <button type="submit" class="btn btn-purple" style="width:100%; justify-content:center; padding:12px;">
             <i class="fa-solid fa-lock-open"></i> Ingresar a Administración
@@ -580,7 +573,6 @@
         </form>
       </div>
 
-      <!-- PANEL GESTIÓN ADMINISTRADOR -->
       <div id="admin-dashboard-panel" class="hidden">
         <div class="hero-card">
           <div>
@@ -595,7 +587,6 @@
 
         <div id="admin-toast" class="toast ok"></div>
 
-        <!-- FORMULARIO CREAR / EDITAR CARGO -->
         <div class="admin-card">
           <h2 id="form-cargo-titulo" style="font-size:1.1rem; font-weight:900; color:var(--purple); margin-bottom:16px;">
             <i class="fa-solid fa-file-circle-plus"></i> Crear Nuevo Cargo
@@ -639,7 +630,6 @@
           </form>
         </div>
 
-        <!-- TABLA DE CARGOS REGISTRADOS -->
         <div class="admin-card">
           <h2 style="font-size:1.1rem; font-weight:900; color:var(--purple); margin-bottom:14px;">
             <i class="fa-solid fa-list-check"></i> Cargos Publicados en la Zona Pública
@@ -669,6 +659,34 @@
     const ADMIN_PASS = "DnamScout#2026";
     const STORAGE_CARGOS = "dnam_manual_cargos_tres_niveles_v1";
     const STORAGE_SESSION = "dnam_admin_sesion_activa_v1";
+
+    const memoryStore = {};
+
+    function safeGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+    }
+
+    function safeSet(key, value) {
+      memoryStore[key] = value;
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        // Respaldo en memoria activo si localStorage está bloqueado
+      }
+    }
+
+    function safeRemove(key) {
+      delete memoryStore[key];
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {
+        // Respaldo en memoria activo si localStorage está bloqueado
+      }
+    }
 
     const NIVEL_LABELS = {
       grupo: "Grupo",
@@ -714,7 +732,8 @@
 
     function cargarEstado() {
       try {
-        const guardados = JSON.parse(localStorage.getItem(STORAGE_CARGOS));
+        const raw = safeGet(STORAGE_CARGOS);
+        const guardados = raw ? JSON.parse(raw) : null;
         cargos = Array.isArray(guardados) && guardados.length
           ? guardados.filter(c => ["grupo", "region", "nacion"].includes(c.nivel))
           : [...CARGOS_INICIALES];
@@ -723,15 +742,18 @@
       }
       guardarCargosStorage();
 
-      adminAutenticado = localStorage.getItem(STORAGE_SESSION) === "true";
+      adminAutenticado = safeGet(STORAGE_SESSION) === "true";
       actualizarBotonesSesion();
       actualizarContadores();
       renderZonaPublica();
       renderTablaAdmin();
+      if (adminAutenticado) {
+        actualizarPanelAdmin();
+      }
     }
 
     function guardarCargosStorage() {
-      localStorage.setItem(STORAGE_CARGOS, JSON.stringify(cargos));
+      safeSet(STORAGE_CARGOS, JSON.stringify(cargos));
     }
 
     function actualizarContadores() {
@@ -781,18 +803,18 @@
 
       if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
         adminAutenticado = true;
-        localStorage.setItem(STORAGE_SESSION, "true");
+        safeSet(STORAGE_SESSION, "true");
         document.getElementById("login-toast").className = "toast err";
         actualizarPanelAdmin();
         mostrarToast("admin-toast", "Sesión iniciada correctamente como administrador.", "ok");
       } else {
-        mostrarToast("login-toast", "Correo o contraseña no válidos para la administración.", "err");
+        mostrarToast("login-toast", "Correo o contraseña incorrectos. Usa adultos@scout.org.co y DnamScout#2026.", "err");
       }
     }
 
     function cerrarSesionAdmin() {
       adminAutenticado = false;
-      localStorage.removeItem(STORAGE_SESSION);
+      safeRemove(STORAGE_SESSION);
       prepararNuevoCargo();
       actualizarPanelAdmin();
       mostrarVista("publica");
@@ -881,6 +903,11 @@
 
     function guardarCargo(event) {
       event.preventDefault();
+      if (!adminAutenticado) {
+        mostrarToast("admin-toast", "Debes iniciar sesión como administrador para guardar cargos.", "err");
+        return;
+      }
+
       const idExistente = document.getElementById("cargo-id").value.trim();
       const nombre = document.getElementById("cargo-nombre").value.trim();
       const nivel = document.getElementById("cargo-nivel").value;
