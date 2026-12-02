@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Cargos por Niveles | C.I.M.A. - Scouts de Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-red: #8B0000;
+      --primary-red-dark: #660000;
+      --primary-red-soft: #FDF2F2;
+      --accent-gold: #C59B27;
+      --bg-cream: #FDFBF7;
+      --surface-white: #FFFFFF;
+      --border-color: #E6E2D8;
+      --text-main: #1F2421;
+      --text-muted: #5C636A;
+      --level-grupo: #1E6B52;
+      --level-region: #1D4ED8;
+      --level-nacion: #8B0000;
+      --level-formacion: #5B21B6;
+      --shadow-sm: 0 2px 8px rgba(31, 36, 33, 0.05);
+      --shadow-md: 0 10px 25px rgba(31, 36, 33, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* HEADER INSTITUCIONAL */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+      color: #FFFFFF;
+      padding: 28px 24px;
+      border-bottom: 4px solid var(--accent-gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .brand-box h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-box p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold {
+      background-color: #FFFFFF;
+      color: var(--primary-red);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-gold:hover {
+      background-color: #FFF8E7;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-red);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-red-dark);
+    }
+
+    .btn-secondary {
+      background-color: #F3F1EC;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: #E8E4DA;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    /* BANNER DE ACCESO OFICIAL EN LÍNEA */
+    .portal-banner {
+      background: var(--surface-white);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--primary-red);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .portal-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 780px;
+    }
+
+    .portal-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-red-soft);
+      color: var(--primary-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .portal-info h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .portal-info p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* BARRA DE CONTROLES (NIVELES + BÚSQUEDA) */
+    .controls-panel {
+      background: var(--surface-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .levels-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .level-tab {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-cream);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .level-tab:hover {
+      border-color: var(--primary-red);
+      color: var(--primary-red);
+    }
+
+    .level-tab.active {
+      background: var(--primary-red);
+      color: #FFFFFF;
+      border-color: var(--primary-red);
+      box-shadow: 0 4px 10px rgba(139, 0, 0, 0.2);
+    }
+
+    .level-tab .count-pill {
+      background: rgba(0, 0, 0, 0.08);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .level-tab.active .count-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary-red);
+      background: #FFFFFF;
+    }
+
+    /* GRID DE TARJETAS DE CARGOS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .role-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #D4CEC0;
+    }
+
+    .role-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge-level {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lvl-grupo { background: #E7F5F0; color: var(--level-grupo); }
+    .lvl-region { background: #EBF2FE; color: var(--level-region); }
+    .lvl-nacion { background: var(--primary-red-soft); color: var(--level-nacion); }
+    .lvl-formacion { background: #F3E8FF; color: var(--level-formacion); }
+
+    .role-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .role-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .role-meta {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .role-meta div strong {
+      color: var(--text-main);
+    }
+
+    .role-meta div span {
+      color: var(--text-muted);
+    }
+
+    .role-card-footer {
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .role-card-footer .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* ESTADO VACÍO */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--surface-white);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius);
+    }
+
+    .empty-state i {
+      font-size: 2.2rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 22, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface-white);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-color);
+      animation: modalFade 0.2s ease;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg-cream);
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .modal-close:hover {
+      background: #EAE6DC;
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .detail-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .detail-box label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-red);
+      margin-bottom: 4px;
+    }
+
+    .detail-box p {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .detail-section h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-red);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-list {
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-cream);
+    }
+
+    /* FORMULARIO MODAL NUEVO CARGO */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #FFFFFF;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-red);
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 20px 16px; }
+      .container { padding: 20px 16px 40px; }
+      .brand-box h1 { font-size: 1.2rem; }
+      .role-card-footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO INSTITUCIONAL -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="brand-badge"><i class="fa-solid fa-compass"></i></div>
+        <div>
+          <h1>Manual de Cargos por Niveles</h1>
+          <p>C.I.M.A. • Dirección Nacional de Adultos en el Movimiento • Scouts de Colombia</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="https://sites.google.com/scout.org.co/manual-de-cargos/inicio" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Sitio Oficial en Línea
+        </a>
+        <button class="btn btn-outline-light" onclick="openAddModal()">
+          <i class="fa-solid fa-plus"></i> Agregar Cargo / Enlace
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BANNER DE INTEGRACIÓN CON GOOGLE SITES -->
+    <section class="portal-banner">
+      <div class="portal-info">
+        <div class="portal-icon"><i class="fa-solid fa-globe"></i></div>
+        <div>
+          <h2>Repositorio Oficial de Perfiles y Funciones por Competencias</h2>
+          <p>Consulta aquí los cargos organizados por estructura institucional (Grupo, Región, Nación y Red de Formación) o accede directamente al portal oficial en línea para descargar el documento completo de cada cargo.</p>
+        </div>
+      </div>
+      <a href="https://sites.google.com/scout.org.co/manual-de-cargos/inicio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <i class="fa-solid fa-book-open"></i> Ir a Manual de Cargos Web
+      </a>
+    </section>
+
+    <!-- FILTROS POR NIVEL Y BUSCADOR -->
+    <section class="controls-panel">
+      <div class="levels-tabs" id="levelTabs">
+        <button class="level-tab active" data-level="todos" onclick="setLevelFilter('todos', this)">
+          <i class="fa-solid fa-layer-group"></i> Todos los Niveles <span class="count-pill" id="count-todos">0</span>
+        </button>
+        <button class="level-tab" data-level="grupo" onclick="setLevelFilter('grupo', this)">
+          <i class="fa-solid fa-campground"></i> Nivel Grupo <span class="count-pill" id="count-grupo">0</span>
+        </button>
+        <button class="level-tab" data-level="region" onclick="setLevelFilter('region', this)">
+          <i class="fa-solid fa-map-location-dot"></i> Nivel Región <span class="count-pill" id="count-region">0</span>
+        </button>
+        <button class="level-tab" data-level="nacion" onclick="setLevelFilter('nacion', this)">
+          <i class="fa-solid fa-landmark"></i> Nivel Nación <span class="count-pill" id="count-nacion">0</span>
+        </button>
+        <button class="level-tab" data-level="formacion" onclick="setLevelFilter('formacion', this)">
+          <i class="fa-solid fa-graduation-cap"></i> Red Nal. Formación <span class="count-pill" id="count-formacion">0</span>
+        </button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Buscar cargo, función, competencia o dependencia (ej. Subjefe de Clan, Director, Región)..." oninput="renderCargos()">
+        </div>
+        <button class="btn btn-secondary" onclick="resetFilters()" title="Limpiar búsqueda y filtros">
+          <i class="fa-solid fa-rotate-left"></i> Limpiar
+        </button>
+      </div>
+    </section>
+
+    <!-- GRID DE CARGOS -->
+    <section class="cards-grid" id="cargosGrid"></section>
+  </main>
+
+  <!-- MODAL DETALLE DEL CARGO -->
+  <div class="modal-backdrop" id="detailModal" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge-level" id="modalBadge">Nivel</span>
+          <h2 id="modalTitle">Nombre del Cargo</h2>
+        </div>
+        <button class="modal-close" onclick="closeModal('detailModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc" style="font-size:0.92rem; color:var(--text-main);"></p>
+
+        <div class="detail-grid">
+          <div class="detail-box">
+            <label><i class="fa-solid fa-sitemap"></i> Reporta a</label>
+            <p id="modalReporta">-</p>
+          </div>
+          <div class="detail-box">
+            <label><i class="fa-solid fa-file-signature"></i> Nombramiento</label>
+            <p id="modalNombramiento">-</p>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4><i class="fa-solid fa-circle-check"></i> Requisitos del Perfil</h4>
+          <ul class="detail-list" id="modalRequisitos"></ul>
+        </div>
+
+        <div class="detail-section">
+          <h4><i class="fa-solid fa-list-check"></i> Funciones Principales</h4>
+          <ul class="detail-list" id="modalFunciones"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('detailModal')">Cerrar ficha</button>
+        <a id="modalExternalUrl" href="https://sites.google.com/scout.org.co/manual-de-cargos/inicio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Consultar ficha oficial en línea
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AGREGAR CARGO / ENLACE -->
+  <div class="modal-backdrop" id="addModal" onclick="closeModalOnBackdrop(event, 'addModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge-level lvl-nacion">Gestión del Manual</span>
+          <h2>Agregar Cargo o Enlace Específico</h2>
+        </div>
+        <button class="modal-close" onclick="closeModal('addModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="addCargoForm" onsubmit="saveNewCargo(event)">
+        <div class="modal-body">
+          <div class="detail-grid">
+            <div class="form-group">
+              <label for="newTitle">Nombre del Cargo *</label>
+              <input type="text" id="newTitle" required placeholder="Ej. Jefe de Grupo Scout">
+            </div>
+            <div class="form-group">
+              <label for="newLevel">Nivel Institucional *</label>
+              <select id="newLevel" required>
+                <option value="grupo">Nivel Grupo</option>
+                <option value="region">Nivel Región</option>
+                <option value="nacion">Nivel Nación</option>
+                <option value="formacion">Red Nal. Formación</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="form-group">
+              <label for="newReporta">Reporta directamente a *</label>
+              <input type="text" id="newReporta" required placeholder="Ej. Consejo de Grupo / Jefe Regional">
+            </div>
+            <div class="form-group">
+              <label for="newNombramiento">Nombramiento *</label>
+              <input type="text" id="newNombramiento" required placeholder="Ej. Consejo de Grupo / Consejo Nacional">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="newDesc">Propósito general del cargo *</label>
+            <textarea id="newDesc" rows="2" required placeholder="Breve descripción de la misión del cargo..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="newUrl">Enlace directo en el Manual Web (Google Sites)</label>
+            <input type="url" id="newUrl" value="https://sites.google.com/scout.org.co/manual-de-cargos/inicio" placeholder="https://sites.google.com/scout.org.co/manual-de-cargos/...">
+          </div>
+
+          <div class="form-group">
+            <label for="newRequisitos">Requisitos (uno por línea)</label>
+            <textarea id="newRequisitos" rows="3" placeholder="Ser miembro activo de la Asociación
+Curso A Salvo del Peligro vigente"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="newFunciones">Funciones clave (una por línea)</label>
+            <textarea id="newFunciones" rows="3" placeholder="Acompañar la aplicación del Programa de Jóvenes
+Participar en las reuniones de coordinación"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Guardar Cargo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const MANUAL_BASE_URL = "https://sites.google.com/scout.org.co/manual-de-cargos/inicio";
+    const STORAGE_KEY = "cima_manual_cargos_v1";
+
+    const defaultCargos = [
+      {
+        id: "grupo-jefe-grupo",
+        titulo: "Jefe de Grupo Scout",
+        nivel: "grupo",
+        nivelLabel: "Nivel Grupo",
+        reporta: "Consejo de Grupo y Jefe Regional",
+        nombramiento: "Consejo de Grupo con aval Regional",
+        descripcion: "Lidera, coordina y representa al Grupo Scout, garantizando la correcta aplicación del Programa de Jóvenes y la gestión de adultos voluntarios en el nivel local.",
+        url: MANUAL_BASE_URL,
+        requisitos: [
+          "Ser mayor de edad y miembro activo registrado en SISCOUT.",
+          "Contar con Formación Básica e Insignia de Madera (o compromiso de ruta formativa).",
+          "Certificados vigentes de Safe From Harm (A Salvo del Peligro) y verificación de antecedentes."
+        ],
+        funciones: [
+          "Presidir el Consejo de Grupo y coordinar a los Jefes de Rama.",
+          "Velar por el cumplimiento de la Política Nacional de Adultos en el Movimiento (PNAM) en el Grupo.",
+          "Asegurar entornos seguros y el cumplimiento del Acuerdo Mutuo de los dirigentes."
+        ]
+      },
+      {
+        id: "grupo-subjefe-clan",
+        titulo: "Subjefe de Clan",
+        nivel: "grupo",
+        nivelLabel: "Nivel Grupo",
+        reporta: "Jefe de Clan",
+        nombramiento: "Jefe de Grupo a propuesta del Jefe de Clan",
+        descripcion: "Apoya al Jefe de Clan en el acompañamiento educativo y personal de los jóvenes Rovers (18 a 22 años), facilitando la ejecución de su Proyecto de Vida y servicio comunitario.",
+        url: MANUAL_BASE_URL,
+        requisitos: [
+          "Ser mayor de 22 años y estar inscrito como adulto voluntario activo.",
+          "Completar el curso de Inducción General y los módulos de Safe From Harm.",
+          "Suscribir el Compromiso de Acuerdo Mutuo y contar con antecedentes verificados."
+        ],
+        funciones: [
+          "Acompañar al Jefe de Clan en la asesoría personal y seguimiento del Plan de Adelanto Rover.",
+          "Apoyar el funcionamiento democrático del Parlamento y el Consejo de Clan.",
+          "Fomentar actividades de servicio, vida al aire libre y proyección ciudadana de los Rovers."
+        ]
+      },
+      {
+        id: "region-comisionado-adultos",
+        titulo: "Comisionado Regional de Adultos en el Movimiento",
+        nivel: "region",
+        nivelLabel: "Nivel Región",
+        reporta: "Jefe Scout Regional y Dirección Nacional de Adultos",
+        nombramiento: "Consejo Scout Regional",
+        descripcion: "Gestiona el ciclo de vida de los adultos en la Región Scout, articulando los procesos de captación, inducción, formación y seguimiento de dirigentes de Grupo.",
+        url: MANUAL_BASE_URL,
+        requisitos: [
+          "Dirigente activo con Insignia de Madera y experiencia en gestión de equipos.",
+          "Conocimiento integral del Modelo C.I.M.A. y la Política Nacional de Adultos.",
+          "Disponibilidad para articular procesos con los Jefes de Grupo de la Región."
+        ],
+        funciones: [
+          "Coordinar la oferta formativa regional y el acompañamiento a los asesores personales.",
+          "Velar por la correcta aplicación del proceso de ingreso y Acuerdo Mutuo en la Región.",
+          "Consolidar indicadores regionales de crecimiento y permanencia de adultos."
+        ]
+      },
+      {
+        id: "region-equipo-comunicaciones",
+        titulo: "Miembro del Equipo Regional de Comunicaciones",
+        nivel: "region",
+        nivelLabel: "Nivel Región",
+        reporta: "Coordinador Regional de Comunicaciones",
+        nombramiento: "Jefe Scout Regional",
+        descripcion: "Apoya la difusión institucional, identidad visual y visibilidad de las actividades educativas y formativas desarrolladas por los Grupos y la Región.",
+        url: MANUAL_BASE_URL,
+        requisitos: [
+          "Miembro activo inscrito en la Asociación Scouts de Colombia.",
+          "Conocimientos en comunicación digital, redacción o producción audiovisual.",
+          "Curso A Salvo del Peligro vigente."
+        ],
+        funciones: [
+          "Divulgar convocatorias de formación, eventos regionales y noticias institucionales.",
+          "Velar por el uso adecuado de la marca Scout y lineamientos gráficos.",
+          "Documentar experiencias exitosas de los Grupos Scouts de la Región."
+        ]
+      },
+      {
+        id: "nacion-director-adultos",
+        titulo: "Director Nacional de Adultos en el Movimiento",
+        nivel: "nacion",
+        nivelLabel: "Nivel Nación",
+        reporta: "Jefe Scout Nacional y Consejo Scout Nacional",
+        nombramiento: "Consejo Scout Nacional",
+        descripcion: "Dirige estratégicamente el sistema de gestión de adultos (C.I.M.A.) y la Red Nacional de Formación en toda la Asociación Scouts de Colombia.",
+        url: MANUAL_BASE_URL,
+        requisitos: [
+          "Dirigente activo con amplia trayectoria institucional y nivel de Gestor Nacional / Formador.",
+          "Dominio de la Política Mundial y Nacional de Adultos en el Movimiento.",
+          "Capacidad de liderazgo estratégico, planeación y articulación nacional."
+        ],
+        funciones: [
+          "Liderar la implementación y actualización del sistema C.I.M.A. a nivel nacional.",
+          "Coordinar la Red Nacional de Formación y aprobar los planes anuales de capacitación.",
+          "Asesorar al Consejo Scout Nacional en políticas de talento humano voluntario."
+        ]
+      },
+      {
+        id: "formacion-formador-scout",
+        titulo: "Formador Scout (Red Nacional de Formación)",
+        nivel: "formacion",
+        nivelLabel: "Red Nal. Formación",
+        reporta: "Director Nacional de Adultos / Coordinación de Formación",
+        nombramiento: "Dirección Nacional de Adultos en el Movimiento",
+        descripcion: "Facilita experiencias de aprendizaje para adultos voluntarios en cursos básicos y avanzados, promoviendo el desarrollo de competencias pedagógicas e institucionales.",
+        url: MANUAL_BASE_URL,
+        requisitos: [
+          "Certificación vigente en Insignia de Madera en su línea de acción.",
+          "Aprobación del Taller de Entrenamiento de Formadores (TTT / Flor de Lis de Formación).",
+          "Práctica supervisada de facilitación y diseño de sesiones por competencias."
+        ],
+        funciones: [
+          "Diseñar y facilitar sesiones formativas presenciales y virtuales según los estándares DNAM.",
+          "Evaluar el desempeño de los participantes y emitir recomendaciones para su PPD.",
+          "Mantener actualización pedagógica continua dentro de la Red Nacional de Formación."
+        ]
+      }
+    ];
+
+    let cargosData = [];
+    let currentLevel = "todos";
+
+    function loadCargos() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          cargosData = JSON.parse(saved);
+        } catch (e) {
+          cargosData = [...defaultCargos];
+        }
+      } else {
+        cargosData = [...defaultCargos];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cargosData));
+      }
+      updateCounts();
+      renderCargos();
+    }
+
+    function updateCounts() {
+      document.getElementById("count-todos").textContent = cargosData.length;
+      document.getElementById("count-grupo").textContent = cargosData.filter(c => c.nivel === "grupo").length;
+      document.getElementById("count-region").textContent = cargosData.filter(c => c.nivel === "region").length;
+      document.getElementById("count-nacion").textContent = cargosData.filter(c => c.nivel === "nacion").length;
+      document.getElementById("count-formacion").textContent = cargosData.filter(c => c.nivel === "formacion").length;
+    }
+
+    function setLevelFilter(level, btnElement) {
+      currentLevel = level;
+      document.querySelectorAll(".level-tab").forEach(tab => tab.classList.remove("active"));
+      btnElement.classList.add("active");
+      renderCargos();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      const firstTab = document.querySelector('.level-tab[data-level="todos"]');
+      setLevelFilter("todos", firstTab);
+    }
+
+    function getLevelClass(nivel) {
+      const map = {
+        grupo: "lvl-grupo",
+        region: "lvl-region",
+        nacion: "lvl-nacion",
+        formacion: "lvl-formacion"
+      };
+      return map[nivel] || "lvl-grupo";
+    }
+
+    function renderCargos() {
+      const grid = document.getElementById("cargosGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = cargosData.filter(cargo => {
+        const matchesLevel = currentLevel === "todos" || cargo.nivel === currentLevel;
+        const searchableText = [
+          cargo.titulo,
+          cargo.nivelLabel,
+          cargo.descripcion,
+          cargo.reporta,
+          cargo.nombramiento,
+          ...(cargo.funciones || []),
+          ...(cargo.requisitos || [])
+        ].join(" ").toLowerCase();
+
+        const matchesQuery = !query || searchableText.includes(query);
+        return matchesLevel && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3>No se encontraron cargos con ese criterio</h3>
+            <p style="color:var(--text-muted); margin-top:6px;">Prueba con otro término o consulta directamente el repositorio completo en línea.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(cargo => `
+        <article class="role-card">
+          <div>
+            <div class="role-card-header">
+              <span class="badge-level ${getLevelClass(cargo.nivel)}">
+                <i class="fa-solid fa-tag"></i> ${cargo.nivelLabel}
+              </span>
+            </div>
+            <h3>${cargo.titulo}</h3>
+            <p class="role-desc">${cargo.descripcion}</p>
+            <div class="role-meta">
+              <div><strong>Reporta a:</strong> <span>${cargo.reporta}</span></div>
+              <div><strong>Nombramiento:</strong> <span>${cargo.nombramiento}</span></div>
+            </div>
+          </div>
+          <div class="role-card-footer">
+            <button class="btn btn-secondary" onclick="openDetailModal('${cargo.id}')">
+              <i class="fa-solid fa-eye"></i> Ver Ficha
+            </button>
+            <a href="${cargo.url || MANUAL_BASE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> En Línea
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDetailModal(cargoId) {
+      const cargo = cargosData.find(c => c.id === cargoId);
+      if (!cargo) return;
+
+      const badge = document.getElementById("modalBadge");
+      badge.className = "badge-level " + getLevelClass(cargo.nivel);
+      badge.textContent = cargo.nivelLabel;
+
+      document.getElementById("modalTitle").textContent = cargo.titulo;
+      document.getElementById("modalDesc").textContent = cargo.descripcion;
+      document.getElementById("modalReporta").textContent = cargo.reporta;
+      document.getElementById("modalNombramiento").textContent = cargo.nombramiento;
+      document.getElementById("modalExternalUrl").href = cargo.url || MANUAL_BASE_URL;
+
+      const reqList = document.getElementById("modalRequisitos");
+      reqList.innerHTML = (cargo.requisitos && cargo.requisitos.length)
+        ? cargo.requisitos.map(r => `<li>${r}</li>`).join("")
+        : "<li>Consultar requisitos específicos en el portal oficial del Manual de Cargos.</li>";
+
+      const funList = document.getElementById("modalFunciones");
+      funList.innerHTML = (cargo.funciones && cargo.funciones.length)
+        ? cargo.funciones.map(f => `<li>${f}</li>`).join("")
+        : "<li>Consultar funciones detalladas en el portal oficial del Manual de Cargos.</li>";
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openAddModal() {
+      document.getElementById("addCargoForm").reset();
+      document.getElementById("newUrl").value = MANUAL_BASE_URL;
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function saveNewCargo(event) {
+      event.preventDefault();
+      const levelVal = document.getElementById("newLevel").value;
+      const levelLabels = {
+        grupo: "Nivel Grupo",
+        region: "Nivel Región",
+        nacion: "Nivel Nación",
+        formacion: "Red Nal. Formación"
+      };
+
+      const reqRaw = document.getElementById("newRequisitos").value.trim();
+      const funRaw = document.getElementById("newFunciones").value.trim();
+
+      const nuevoCargo = {
+        id: "custom-" + Date.now(),
+        titulo: document.getElementById("newTitle").value.trim(),
+        nivel: levelVal,
+        nivelLabel: levelLabels[levelVal],
+        reporta: document.getElementById("newReporta").value.trim(),
+        nombramiento: document.getElementById("newNombramiento").value.trim(),
+        descripcion: document.getElementById("newDesc").value.trim(),
+        url: document.getElementById("newUrl").value.trim() || MANUAL_BASE_URL,
+        requisitos: reqRaw ? reqRaw.split("\n").map(s => s.trim()).filter(Boolean) : [],
+        funciones: funRaw ? funRaw.split("\n").map(s => s.trim()).filter(Boolean) : []
+      };
+
+      cargosData.unshift(nuevoCargo);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cargosData));
+      updateCounts();
+      renderCargos();
+      closeModal("addModal");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("detailModal");
+        closeModal("addModal");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", loadCargos);
+  </script>
+</body>
+</html>
