@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administrador de Cargos · Scouts de Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --purple: #4d006e;
+      --purple-dark: #35004d;
+      --lilac: #efe4f5;
+      --blue: #003087;
+      --red: #c40f2f;
+      --yellow: #ffcd00;
+      --ink: #222222;
+      --muted: #687082;
+      --line: #e8e2ec;
+      --bg: #f7f4fa;
+      --shadow: 0 10px 30px rgba(77, 0, 110, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 205, 0, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(77, 0, 110, 0.09), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .header-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-top: 6px solid var(--purple);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lilac);
+      color: var(--purple);
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header-box h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+
+    .header-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn-purple:hover {
+      background: var(--purple-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid #dcd3e5;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .btn-danger {
+      background: #fff0f2;
+      color: var(--red);
+      border: 1px solid #ffd6dc;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--purple);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #dcd3e5;
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      background: #ffffff;
+      border-color: var(--purple);
+    }
+
+    .notice {
+      padding: 11px 15px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .notice.show { display: block; }
+    .notice.ok { background: #e7f6ee; color: #136f43; border: 1px solid #bce6cf; }
+    .notice.err { background: #fff0f2; color: var(--red); border: 1px solid #ffd6dc; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th {
+      background: var(--lilac);
+      color: var(--purple);
+      font-weight: 900;
+      text-align: left;
+      padding: 11px 12px;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="header-box">
+      <div>
+        <div class="brand-tag"><i class="fa-solid fa-user-shield"></i> Panel de Administración</div>
+        <h1>Gestión de Cargos y Enlaces PDF</h1>
+        <p>Todo lo que crees o edites aquí se guarda y se refleja en <strong>index.html</strong>.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-outline">
+          <i class="fa-solid fa-eye"></i> Ver index.html
+        </a>
+        <button type="button" id="btn-cerrar-sesion" class="btn btn-danger hidden" onclick="cerrarSesion()">
+          <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+        </button>
+      </div>
+    </section>
+
+    <!-- INGRESO ADMINISTRADOR -->
+    <section id="box-login" class="card" style="max-width:460px; margin:0 auto 24px;">
+      <h2 style="font-size:1.15rem; font-weight:900; color:var(--purple); margin-bottom:6px;">
+        Acceso de Administrador
+      </h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">
+        Usuario: <strong>adultos@scout.org.co</strong> · Contraseña: <strong>DnamScout#2026</strong>
+      </p>
+
+      <div id="msg-login" class="notice err"></div>
+
+      <form onsubmit="iniciarSesion(event)">
+        <div class="field">
+          <label for="login-email">Correo Administrador</label>
+          <input type="email" id="login-email" required placeholder="adultos@scout.org.co">
+        </div>
+        <div class="field">
+          <label for="login-pass">Contraseña</label>
+          <input type="password" id="login-pass" required placeholder="DnamScout#2026">
+        </div>
+        <button type="submit" class="btn btn-purple" style="width:100%;">
+          <i class="fa-solid fa-lock-open"></i> Ingresar
+        </button>
+      </form>
+    </section>
+
+    <!-- GESTIÓN DE CARGOS (VISIBLE TRAS INICIAR SESIÓN) -->
+    <section id="box-gestion" class="hidden">
+      <div class="card">
+        <h2 id="titulo-form" style="font-size:1.1rem; font-weight:900; color:var(--purple); margin-bottom:14px;">
+          <i class="fa-solid fa-plus-circle"></i> Crear Nuevo Cargo
+        </h2>
+
+        <div id="msg-gestion" class="notice ok"></div>
+
+        <form id="form-cargo" onsubmit="guardarCargo(event)">
+          <input type="hidden" id="cargo-id">
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cargo-nombre">Nombre del Cargo *</label>
+              <input type="text" id="cargo-nombre" required placeholder="Ej. Jefe de Grupo">
+            </div>
+            <div class="field">
+              <label for="cargo-nivel">Nivel *</label>
+              <select id="cargo-nivel" required>
+                <option value="grupo">Grupo</option>
+                <option value="region">Región</option>
+                <option value="nacion">Nación</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cargo-pdf">Enlace al PDF *</label>
+            <input type="url" id="cargo-pdf" required placeholder="https://.../documento-cargo.pdf">
+          </div>
+
+          <div class="field">
+            <label for="cargo-desc">Descripción *</label>
+            <textarea id="cargo-desc" rows="2" required placeholder="Descripción del cargo..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-purple">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Cargo
+            </button>
+            <button type="button" class="btn btn-outline" onclick="limpiarFormulario()">
+              Limpiar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.1rem; font-weight:900; color:var(--purple); margin-bottom:10px;">
+          <i class="fa-solid fa-table"></i> Cargos Registrados
+        </h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cargo</th>
+                <th>Nivel</th>
+                <th>Descripción</th>
+                <th>PDF</th>
+                <th style="text-align:right;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cargos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_USER = "adultos@scout.org.co";
+    const ADMIN_PASS = "DnamScout#2026";
+    const STORAGE_KEY = "cima_manual_cargos_admin_v1";
+    const SESSION_KEY = "cima_manual_cargos_admin_auth_v1";
+    const CHANNEL_NAME = "cima_cargos_sync_channel";
+
+    const NOMBRES_NIVEL = {
+      grupo: "Grupo",
+      region: "Región",
+      nacion: "Nación"
+    };
+
+    const INICIALES = [
+      {
+        id: "c-1",
+        nombre: "Subjefe de Clan",
+        nivel: "grupo",
+        descripcion: "Apoya el funcionamiento y la ejecución del Programa de Jóvenes en la Rama Rover a nivel de Grupo.",
+        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio"
+      },
+      {
+        id: "c-2",
+        nombre: "Comisionado Regional de Adultos",
+        nivel: "region",
+        descripcion: "Acompaña y articula los procesos de gestión de adultos voluntarios en el nivel Regional.",
+        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio"
+      },
+      {
+        id: "c-3",
+        nombre: "Director Nacional de Adultos en el Movimiento",
+        nivel: "nacion",
+        descripcion: "Orienta la Política Nacional de Adultos en el Movimiento y su modelo de gestión a nivel Nacional.",
+        pdfUrl: "https://sites.google.com/scout.org.co/manual-de-cargos/inicio"
+      }
+    ];
+
+    let cargos = [];
+    let autenticado = false;
+    const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function mostrarAviso(id, texto, tipo) {
+      const el = document.getElementById(id);
+      el.textContent = texto;
+      el.className = `notice show ${tipo}`;
+    }
+
+    function cargarDatos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          cargos = [...INICIALES];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cargos));
+        } else {
+          const parsed = JSON.parse(raw);
+          cargos = Array.isArray(parsed)
+            ? parsed.filter(c => ["grupo", "region", "nacion"].includes(c.nivel))
+            : [];
+        }
+      } catch (e) {
+        cargos = [...INICIALES];
+      }
+
+      autenticado = sessionStorage.getItem(SESSION_KEY) === "1";
+      actualizarVistaAuth();
+      renderTabla();
+    }
+
+    function actualizarVistaAuth() {
+      document.getElementById("box-login").classList.toggle("hidden", autenticado);
+      document.getElementById("box-gestion").classList.toggle("hidden", !autenticado);
+      document.getElementById("btn-cerrar-sesion").classList.toggle("hidden", !autenticado);
+    }
+
+    function iniciarSesion(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass").value;
+
+      if (email === ADMIN_USER && pass === ADMIN_PASS) {
+        autenticado = true;
+        sessionStorage.setItem(SESSION_KEY, "1");
+        document.getElementById("msg-login").className = "notice err";
+        actualizarVistaAuth();
+        mostrarAviso("msg-gestion", "Sesión iniciada. Ya puedes crear y editar cargos.", "ok");
+      } else {
+        mostrarAviso("msg-login", "Correo o contraseña incorrectos.", "err");
+      }
+    }
+
+    function cerrarSesion() {
+      autenticado = false;
+      sessionStorage.removeItem(SESSION_KEY);
+      limpiarFormulario();
+      actualizarVistaAuth();
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("cargo-id").value = "";
+      document.getElementById("form-cargo").reset();
+      document.getElementById("cargo-nivel").value = "grupo";
+      document.getElementById("titulo-form").innerHTML = '<i class="fa-solid fa-plus-circle"></i> Crear Nuevo Cargo';
+    }
+
+    function notificarCambio() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cargos));
+      if (bc) {
+        bc.postMessage({ type: "CARGOS_ACTUALIZADOS" });
+      }
+    }
+
+    function guardarCargo(e) {
+      e.preventDefault();
+      if (!autenticado) return;
+
+      const id = document.getElementById("cargo-id").value.trim();
+      const nombre = document.getElementById("cargo-nombre").value.trim();
+      const nivel = document.getElementById("cargo-nivel").value;
+      const pdfUrl = document.getElementById("cargo-pdf").value.trim();
+      const descripcion = document.getElementById("cargo-desc").value.trim();
+
+      if (!nombre || !["grupo", "region", "nacion"].includes(nivel) || !pdfUrl || !descripcion) return;
+
+      if (id) {
+        cargos = cargos.map(c => c.id === id ? { ...c, nombre, nivel, pdfUrl, descripcion } : c);
+        mostrarAviso("msg-gestion", `Cargo "${nombre}" actualizado. Ya está visible en index.html.`, "ok");
+      } else {
+        cargos.unshift({
+          id: "c-" + Date.now(),
+          nombre,
+          nivel,
+          pdfUrl,
+          descripcion
+        });
+        mostrarAviso("msg-gestion", `Cargo "${nombre}" creado. Ya está visible en index.html.`, "ok");
+      }
+
+      notificarCambio();
+      renderTabla();
+      limpiarFormulario();
+    }
+
+    function editarCargo(id) {
+      const cargo = cargos.find(c => c.id === id);
+      if (!cargo) return;
+
+      document.getElementById("cargo-id").value = cargo.id;
+      document.getElementById("cargo-nombre").value = cargo.nombre;
+      document.getElementById("cargo-nivel").value = cargo.nivel;
+      document.getElementById("cargo-pdf").value = cargo.pdfUrl;
+      document.getElementById("cargo-desc").value = cargo.descripcion;
+      document.getElementById("titulo-form").innerHTML = `<i class="fa-solid fa-pen"></i> Editando: ${esc(cargo.nombre)}`;
+      document.getElementById("form-cargo").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function eliminarCargo(id) {
+      cargos = cargos.filter(c => c.id !== id);
+      notificarCambio();
+      renderTabla();
+      mostrarAviso("msg-gestion", "Cargo eliminado correctamente.", "ok");
+    }
+
+    function renderTabla() {
+      const tbody = document.getElementById("tbody-cargos");
+      if (!cargos.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted);">No hay cargos creados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cargos.map(c => `
+        <tr>
+          <td><strong>${esc(c.nombre)}</strong></td>
+          <td>${esc(NOMBRES_NIVEL[c.nivel] || c.nivel)}</td>
+          <td>${esc(c.descripcion)}</td>
+          <td><a href="${esc(c.pdfUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue); font-weight:700;">Abrir PDF</a></td>
+          <td style="text-align:right; white-space:nowrap;">
+            <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="editarCargo('${esc(c.id)}')">
+              <i class="fa-solid fa-pen"></i> Editar
+            </button>
+            <button type="button" class="btn btn-danger" style="padding:6px 10px; font-size:0.78rem;" onclick="eliminarCargo('${esc(c.id)}')">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", cargarDatos);
+  </script>
+</body>
+</html>
