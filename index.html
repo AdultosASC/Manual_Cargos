@@ -38,16 +38,13 @@
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.5;
-      display: flex;
-      flex-direction: column;
     }
 
     .container {
       max-width: 1120px;
       width: 100%;
       margin: 0 auto;
-      padding: 32px 20px 40px;
-      flex: 1;
+      padding: 32px 20px 56px;
     }
 
     .header-box {
@@ -166,7 +163,6 @@
       gap: 18px;
     }
 
-    /* Solo muestra descripción y enlace al PDF */
     .cargo-item {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -239,7 +235,6 @@
       font-size: 0.9rem;
     }
 
-    /* SECCIÓN ADMINISTRADOR AL FINAL */
     .admin-section {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -383,14 +378,12 @@
 
   <main class="container">
 
-    <!-- ENCABEZADO PÚBLICO -->
     <section class="header-box">
       <div class="brand-tag"><i class="fa-solid fa-compass"></i> Manual de Cargos por Niveles</div>
       <h1>Consulta Pública de Cargos</h1>
       <p>Selecciona un nivel (<strong>Grupo</strong>, <strong>Región</strong> o <strong>Nación</strong>) o busca un cargo para ver su descripción y abrir su documento PDF.</p>
     </section>
 
-    <!-- FILTROS DE NIVEL Y BÚSQUEDA -->
     <section class="controls-box">
       <div class="level-pills">
         <button type="button" class="pill-btn active" data-nivel="todos" onclick="seleccionarNivel('todos', this)">
@@ -413,10 +406,8 @@
       </div>
     </section>
 
-    <!-- LISTADO PÚBLICO DE CARGOS -->
     <section class="cargos-grid" id="grid-publico"></section>
 
-    <!-- SECCIÓN DE ADMINISTRADOR AL FINAL -->
     <section class="admin-section" id="seccion-admin">
       <div class="admin-footer-trigger">
         <div>
@@ -424,7 +415,7 @@
           <div style="font-size:0.78rem; color:var(--muted);">Crear y editar cargos, niveles y enlaces a PDF.</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="btn-abrir-admin" class="btn btn-purple" onclick="alternarPanelAdmin()">
+          <button type="button" id="btn-abrir-admin" class="btn btn-purple" onclick="abrirLoginAdmin()">
             <i class="fa-solid fa-user-lock"></i> Acceso de Administrador
           </button>
           <button type="button" id="btn-salir-admin" class="btn btn-danger hidden" onclick="cerrarSesionAdmin()">
@@ -435,22 +426,28 @@
 
       <!-- LOGIN ADMINISTRADOR -->
       <div id="panel-login-admin" class="hidden" style="margin-top:18px; padding-top:18px; border-top:1px solid var(--line); max-width:440px;">
+        <h2 style="font-size:1rem; font-weight:900; color:var(--purple); margin-bottom:6px;">Iniciar Sesión de Administrador</h2>
         <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-          Correo: <strong>adultos@scout.org.co</strong> · Contraseña: <strong>DnamScout#2026</strong>
+          Usuario: <strong>adultos@scout.org.co</strong> · Contraseña: <strong>DnamScout#2026</strong>
         </p>
         <div id="msg-login" class="notice err"></div>
-        <form onsubmit="loginAdmin(event)">
+        <form id="form-login-admin" onsubmit="loginAdmin(event)">
           <div class="field">
-            <label for="admin-correo">Correo</label>
-            <input type="email" id="admin-correo" required value="adultos@scout.org.co">
+            <label for="admin-correo">Correo (Usuario)</label>
+            <input type="email" id="admin-correo" required placeholder="adultos@scout.org.co" autocomplete="username">
           </div>
           <div class="field">
             <label for="admin-clave">Contraseña</label>
-            <input type="password" id="admin-clave" required value="DnamScout#2026">
+            <input type="password" id="admin-clave" required placeholder="DnamScout#2026" autocomplete="current-password">
           </div>
-          <button type="submit" class="btn btn-purple">
-            <i class="fa-solid fa-key"></i> Ingresar
-          </button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-purple">
+              <i class="fa-solid fa-key"></i> Ingresar
+            </button>
+            <button type="button" class="btn btn-outline" onclick="ocultarLoginAdmin()">
+              Cancelar
+            </button>
+          </div>
         </form>
       </div>
 
@@ -521,7 +518,7 @@
   <script>
     const ADMIN_USER = "adultos@scout.org.co";
     const ADMIN_PASS = "DnamScout#2026";
-    const STORAGE_KEY = "manual_cargos_publico_admin_v1";
+    const STORAGE_KEY = "manual_cargos_publico_admin_v2";
     const mem = {};
 
     function readStore(key) {
@@ -565,7 +562,6 @@
     let listaCargos = [];
     let nivelActual = "todos";
     let sesionAdminAbierta = false;
-    let loginVisible = false;
 
     function esc(str) {
       return String(str ?? "")
@@ -633,10 +629,24 @@
       `).join("");
     }
 
-    function alternarPanelAdmin() {
-      if (sesionAdminAbierta) return;
-      loginVisible = !loginVisible;
-      document.getElementById("panel-login-admin").classList.toggle("hidden", !loginVisible);
+    function abrirLoginAdmin() {
+      if (sesionAdminAbierta) {
+        document.getElementById("panel-gestion-admin").classList.remove("hidden");
+        document.getElementById("panel-gestion-admin").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const loginPanel = document.getElementById("panel-login-admin");
+      loginPanel.classList.remove("hidden");
+      document.getElementById("msg-login").className = "notice err";
+      document.getElementById("admin-correo").value = "";
+      document.getElementById("admin-clave").value = "";
+      loginPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => document.getElementById("admin-correo").focus(), 60);
+    }
+
+    function ocultarLoginAdmin() {
+      document.getElementById("panel-login-admin").classList.add("hidden");
+      document.getElementById("msg-login").className = "notice err";
     }
 
     function mostrarMensaje(id, texto, tipo) {
@@ -652,21 +662,20 @@
 
       if (correo === ADMIN_USER && clave === ADMIN_PASS) {
         sesionAdminAbierta = true;
-        loginVisible = false;
         document.getElementById("msg-login").className = "notice err";
         document.getElementById("panel-login-admin").classList.add("hidden");
         document.getElementById("panel-gestion-admin").classList.remove("hidden");
         document.getElementById("btn-abrir-admin").classList.add("hidden");
         document.getElementById("btn-salir-admin").classList.remove("hidden");
         renderTablaAdmin();
+        mostrarMensaje("msg-admin", "Acceso concedido. Ya puedes crear y editar cargos.", "ok");
       } else {
-        mostrarMensaje("msg-login", "Correo o contraseña incorrectos.", "err");
+        mostrarMensaje("msg-login", "Usuario o contraseña incorrectos.", "err");
       }
     }
 
     function cerrarSesionAdmin() {
       sesionAdminAbierta = false;
-      loginVisible = false;
       resetFormCargo();
       document.getElementById("panel-gestion-admin").classList.add("hidden");
       document.getElementById("panel-login-admin").classList.add("hidden");
