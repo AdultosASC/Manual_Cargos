@@ -14,7 +14,6 @@
       --purple-dark: #35004d;
       --lilac: #efe4f5;
       --blue: #003087;
-      --red: #c40f2f;
       --yellow: #ffcd00;
       --ink: #222222;
       --muted: #687082;
@@ -55,6 +54,11 @@
       padding: 24px 26px;
       box-shadow: var(--shadow);
       margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
 
     .brand-tag {
@@ -82,6 +86,25 @@
     .header-box p {
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .btn-admin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--lilac);
+      color: var(--purple);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin-link:hover {
+      background: var(--purple);
+      color: #ffffff;
     }
 
     .controls-box {
@@ -234,154 +257,20 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
-
-    .admin-section {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-top: 32px;
-    }
-
-    .admin-footer-trigger {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-purple {
-      background: var(--purple);
-      color: #ffffff;
-    }
-
-    .btn-purple:hover {
-      background: var(--purple-dark);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--ink);
-      border: 1px solid #dcd3e5;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--purple);
-      color: var(--purple);
-    }
-
-    .btn-danger {
-      background: #fff0f2;
-      color: var(--red);
-      border: 1px solid #ffd6dc;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--purple);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #dcd3e5;
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--ink);
-      outline: none;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      background: #ffffff;
-      border-color: var(--purple);
-    }
-
-    .notice {
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .notice.show { display: block; }
-    .notice.ok { background: #e7f6ee; color: #136f43; border: 1px solid #bce6cf; }
-    .notice.err { background: #fff0f2; color: var(--red); border: 1px solid #ffd6dc; }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 18px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
-    th {
-      background: var(--lilac);
-      color: var(--purple);
-      font-weight: 900;
-      text-align: left;
-      padding: 10px 12px;
-    }
-
-    td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: middle;
-    }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
   <main class="container">
-
     <section class="header-box">
-      <div class="brand-tag"><i class="fa-solid fa-compass"></i> Manual de Cargos por Niveles</div>
-      <h1>Consulta Pública de Cargos</h1>
-      <p>Selecciona un nivel (<strong>Grupo</strong>, <strong>Región</strong> o <strong>Nación</strong>) o busca un cargo para ver su descripción y abrir su documento PDF.</p>
+      <div>
+        <div class="brand-tag"><i class="fa-solid fa-compass"></i> Manual de Cargos por Niveles</div>
+        <h1>Consulta Pública de Cargos</h1>
+        <p>Selecciona un nivel (<strong>Grupo</strong>, <strong>Región</strong> o <strong>Nación</strong>) o busca un cargo para ver su descripción y abrir su PDF.</p>
+      </div>
+      <a href="admin.html" class="btn-admin-link">
+        <i class="fa-solid fa-user-shield"></i> Ir a Administrador
+      </a>
     </section>
 
     <section class="controls-box">
@@ -407,127 +296,11 @@
     </section>
 
     <section class="cargos-grid" id="grid-publico"></section>
-
-    <section class="admin-section" id="seccion-admin">
-      <div class="admin-footer-trigger">
-        <div>
-          <strong style="color:var(--purple); font-size:0.95rem;">Administración del Manual de Cargos</strong>
-          <div style="font-size:0.78rem; color:var(--muted);">Crear y editar cargos, niveles y enlaces a PDF.</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="btn-abrir-admin" class="btn btn-purple" onclick="abrirLoginAdmin()">
-            <i class="fa-solid fa-user-lock"></i> Acceso de Administrador
-          </button>
-          <button type="button" id="btn-salir-admin" class="btn btn-danger hidden" onclick="cerrarSesionAdmin()">
-            <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
-          </button>
-        </div>
-      </div>
-
-      <!-- LOGIN ADMINISTRADOR -->
-      <div id="panel-login-admin" class="hidden" style="margin-top:18px; padding-top:18px; border-top:1px solid var(--line); max-width:440px;">
-        <h2 style="font-size:1rem; font-weight:900; color:var(--purple); margin-bottom:6px;">Iniciar Sesión de Administrador</h2>
-        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">
-          Usuario: <strong>adultos@scout.org.co</strong> · Contraseña: <strong>DnamScout#2026</strong>
-        </p>
-        <div id="msg-login" class="notice err"></div>
-        <form id="form-login-admin" onsubmit="loginAdmin(event)">
-          <div class="field">
-            <label for="admin-correo">Correo (Usuario)</label>
-            <input type="email" id="admin-correo" required placeholder="adultos@scout.org.co" autocomplete="username">
-          </div>
-          <div class="field">
-            <label for="admin-clave">Contraseña</label>
-            <input type="password" id="admin-clave" required placeholder="DnamScout#2026" autocomplete="current-password">
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-purple">
-              <i class="fa-solid fa-key"></i> Ingresar
-            </button>
-            <button type="button" class="btn btn-outline" onclick="ocultarLoginAdmin()">
-              Cancelar
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- PANEL CREAR / EDITAR CARGOS -->
-      <div id="panel-gestion-admin" class="hidden" style="margin-top:18px; padding-top:18px; border-top:1px solid var(--line);">
-        <div id="msg-admin" class="notice ok"></div>
-
-        <h2 id="titulo-form-cargo" style="font-size:1rem; font-weight:900; color:var(--purple); margin-bottom:12px;">
-          Crear Cargo
-        </h2>
-
-        <form id="form-cargo-admin" onsubmit="guardarCargoAdmin(event)">
-          <input type="hidden" id="edit-cargo-id">
-          <div class="form-grid">
-            <div class="field">
-              <label for="campo-nombre">Nombre del Cargo *</label>
-              <input type="text" id="campo-nombre" required placeholder="Ej. Subjefe de Clan">
-            </div>
-            <div class="field">
-              <label for="campo-nivel">Nivel *</label>
-              <select id="campo-nivel" required>
-                <option value="grupo">Grupo</option>
-                <option value="region">Región</option>
-                <option value="nacion">Nación</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="campo-pdf">Enlace al PDF *</label>
-            <input type="url" id="campo-pdf" required placeholder="https://.../documento-cargo.pdf">
-          </div>
-
-          <div class="field">
-            <label for="campo-desc">Descripción *</label>
-            <textarea id="campo-desc" rows="2" required placeholder="Descripción del cargo..."></textarea>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="submit" class="btn btn-purple">
-              <i class="fa-solid fa-floppy-disk"></i> Guardar Cargo
-            </button>
-            <button type="button" class="btn btn-outline" onclick="resetFormCargo()">
-              Cancelar / Limpiar
-            </button>
-          </div>
-        </form>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Cargo</th>
-                <th>Nivel</th>
-                <th>Descripción</th>
-                <th>PDF</th>
-                <th style="text-align:right;">Editar</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-admin"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <script>
-    const ADMIN_USER = "adultos@scout.org.co";
-    const ADMIN_PASS = "DnamScout#2026";
-    const STORAGE_KEY = "manual_cargos_publico_admin_v2";
-    const mem = {};
-
-    function readStore(key) {
-      try { return localStorage.getItem(key); } catch (e) { return mem[key] || null; }
-    }
-    function writeStore(key, val) {
-      mem[key] = val;
-      try { localStorage.setItem(key, val); } catch (e) {}
-    }
+    const STORAGE_KEY = "cima_manual_cargos_admin_v1";
+    const CHANNEL_NAME = "cima_cargos_sync_channel";
 
     const NOMBRES_NIVEL = {
       grupo: "Grupo",
@@ -561,7 +334,6 @@
 
     let listaCargos = [];
     let nivelActual = "todos";
-    let sesionAdminAbierta = false;
 
     function esc(str) {
       return String(str ?? "")
@@ -571,19 +343,23 @@
         .replace(/"/g, """);
     }
 
-    function init() {
+    function cargarCargos() {
       try {
-        const parsed = JSON.parse(readStore(STORAGE_KEY));
-        listaCargos = Array.isArray(parsed) && parsed.length
-          ? parsed.filter(item => ["grupo", "region", "nacion"].includes(item.nivel))
-          : [...INICIALES];
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          listaCargos = [...INICIALES];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(listaCargos));
+        } else {
+          const parsed = JSON.parse(raw);
+          listaCargos = Array.isArray(parsed)
+            ? parsed.filter(item => ["grupo", "region", "nacion"].includes(item.nivel))
+            : [];
+        }
       } catch (e) {
         listaCargos = [...INICIALES];
       }
-      writeStore(STORAGE_KEY, JSON.stringify(listaCargos));
       actualizarContadores();
       renderPublico();
-      renderTablaAdmin();
     }
 
     function actualizarContadores() {
@@ -606,19 +382,19 @@
 
       const filtrados = listaCargos.filter(c => {
         const okNivel = nivelActual === "todos" || c.nivel === nivelActual;
-        const okTexto = !q || `${c.nombre} ${c.descripcion} ${NOMBRES_NIVEL[c.nivel]}`.toLowerCase().includes(q);
+        const okTexto = !q || `${c.nombre} ${c.descripcion} ${NOMBRES_NIVEL[c.nivel] || ""}`.toLowerCase().includes(q);
         return okNivel && okTexto;
       });
 
       if (!filtrados.length) {
-        grid.innerHTML = `<div class="empty-state">No se encontraron cargos con ese criterio.</div>`;
+        grid.innerHTML = `<div class="empty-state">No hay cargos registrados para mostrar con ese criterio.</div>`;
         return;
       }
 
       grid.innerHTML = filtrados.map(cargo => `
         <article class="cargo-item">
           <div class="cargo-item-top">
-            <span class="cargo-nivel-tag">Nivel ${esc(NOMBRES_NIVEL[cargo.nivel])}</span>
+            <span class="cargo-nivel-tag">Nivel ${esc(NOMBRES_NIVEL[cargo.nivel] || cargo.nivel)}</span>
             <h2 class="cargo-item-title">${esc(cargo.nombre)}</h2>
             <p class="cargo-item-desc">${esc(cargo.descripcion)}</p>
           </div>
@@ -629,133 +405,22 @@
       `).join("");
     }
 
-    function abrirLoginAdmin() {
-      if (sesionAdminAbierta) {
-        document.getElementById("panel-gestion-admin").classList.remove("hidden");
-        document.getElementById("panel-gestion-admin").scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY) {
+        cargarCargos();
       }
-      const loginPanel = document.getElementById("panel-login-admin");
-      loginPanel.classList.remove("hidden");
-      document.getElementById("msg-login").className = "notice err";
-      document.getElementById("admin-correo").value = "";
-      document.getElementById("admin-clave").value = "";
-      loginPanel.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => document.getElementById("admin-correo").focus(), 60);
+    });
+
+    if ("BroadcastChannel" in window) {
+      const bc = new BroadcastChannel(CHANNEL_NAME);
+      bc.onmessage = (event) => {
+        if (event.data && event.data.type === "CARGOS_ACTUALIZADOS") {
+          cargarCargos();
+        }
+      };
     }
 
-    function ocultarLoginAdmin() {
-      document.getElementById("panel-login-admin").classList.add("hidden");
-      document.getElementById("msg-login").className = "notice err";
-    }
-
-    function mostrarMensaje(id, texto, tipo) {
-      const el = document.getElementById(id);
-      el.textContent = texto;
-      el.className = `notice show ${tipo}`;
-    }
-
-    function loginAdmin(e) {
-      e.preventDefault();
-      const correo = document.getElementById("admin-correo").value.trim().toLowerCase();
-      const clave = document.getElementById("admin-clave").value;
-
-      if (correo === ADMIN_USER && clave === ADMIN_PASS) {
-        sesionAdminAbierta = true;
-        document.getElementById("msg-login").className = "notice err";
-        document.getElementById("panel-login-admin").classList.add("hidden");
-        document.getElementById("panel-gestion-admin").classList.remove("hidden");
-        document.getElementById("btn-abrir-admin").classList.add("hidden");
-        document.getElementById("btn-salir-admin").classList.remove("hidden");
-        renderTablaAdmin();
-        mostrarMensaje("msg-admin", "Acceso concedido. Ya puedes crear y editar cargos.", "ok");
-      } else {
-        mostrarMensaje("msg-login", "Usuario o contraseña incorrectos.", "err");
-      }
-    }
-
-    function cerrarSesionAdmin() {
-      sesionAdminAbierta = false;
-      resetFormCargo();
-      document.getElementById("panel-gestion-admin").classList.add("hidden");
-      document.getElementById("panel-login-admin").classList.add("hidden");
-      document.getElementById("btn-abrir-admin").classList.remove("hidden");
-      document.getElementById("btn-salir-admin").classList.add("hidden");
-    }
-
-    function resetFormCargo() {
-      document.getElementById("edit-cargo-id").value = "";
-      document.getElementById("form-cargo-admin").reset();
-      document.getElementById("campo-nivel").value = "grupo";
-      document.getElementById("titulo-form-cargo").textContent = "Crear Cargo";
-    }
-
-    function guardarCargoAdmin(e) {
-      e.preventDefault();
-      if (!sesionAdminAbierta) return;
-
-      const id = document.getElementById("edit-cargo-id").value.trim();
-      const nombre = document.getElementById("campo-nombre").value.trim();
-      const nivel = document.getElementById("campo-nivel").value;
-      const pdfUrl = document.getElementById("campo-pdf").value.trim();
-      const descripcion = document.getElementById("campo-desc").value.trim();
-
-      if (!nombre || !["grupo", "region", "nacion"].includes(nivel) || !pdfUrl || !descripcion) return;
-
-      if (id) {
-        listaCargos = listaCargos.map(c => c.id === id ? { ...c, nombre, nivel, pdfUrl, descripcion } : c);
-        mostrarMensaje("msg-admin", `Cargo "${nombre}" editado correctamente.`, "ok");
-      } else {
-        listaCargos.unshift({
-          id: "c-" + Date.now(),
-          nombre,
-          nivel,
-          pdfUrl,
-          descripcion
-        });
-        mostrarMensaje("msg-admin", `Cargo "${nombre}" creado correctamente.`, "ok");
-      }
-
-      writeStore(STORAGE_KEY, JSON.stringify(listaCargos));
-      actualizarContadores();
-      renderPublico();
-      renderTablaAdmin();
-      resetFormCargo();
-    }
-
-    function cargarParaEditar(id) {
-      const cargo = listaCargos.find(c => c.id === id);
-      if (!cargo) return;
-
-      document.getElementById("edit-cargo-id").value = cargo.id;
-      document.getElementById("campo-nombre").value = cargo.nombre;
-      document.getElementById("campo-nivel").value = cargo.nivel;
-      document.getElementById("campo-pdf").value = cargo.pdfUrl;
-      document.getElementById("campo-desc").value = cargo.descripcion;
-      document.getElementById("titulo-form-cargo").textContent = `Editando: ${cargo.nombre}`;
-      document.getElementById("form-cargo-admin").scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function renderTablaAdmin() {
-      const tbody = document.getElementById("tbody-admin");
-      if (!tbody) return;
-
-      tbody.innerHTML = listaCargos.map(c => `
-        <tr>
-          <td><strong>${esc(c.nombre)}</strong></td>
-          <td>${esc(NOMBRES_NIVEL[c.nivel])}</td>
-          <td>${esc(c.descripcion)}</td>
-          <td><a href="${esc(c.pdfUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue); font-weight:700;">PDF</a></td>
-          <td style="text-align:right;">
-            <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="cargarParaEditar('${esc(c.id)}')">
-              <i class="fa-solid fa-pen"></i> Editar
-            </button>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", cargarCargos);
   </script>
 </body>
 </html>
